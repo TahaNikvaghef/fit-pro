@@ -37,7 +37,7 @@ export async function GET(request: Request) {
           user: { select: { name: true, phone: true } },
           package: { select: { title: true } },
           payments: { select: { status: true }, orderBy: { createdAt: "desc" }, take: 1 },
-          plans: { select: { id: true, title: true, createdAt: true }, orderBy: { createdAt: "desc" } },
+          plans: { select: { id: true, title: true, mimeType: true, createdAt: true }, orderBy: { createdAt: "desc" } },
         },
       }),
       db.payment.findMany({
@@ -63,7 +63,7 @@ export async function GET(request: Request) {
           paymentStatus: item.payments[0]?.status ?? "PENDING",
           createdAt: item.createdAt.toISOString(),
           intake,
-          plans: item.plans.map((plan) => ({ id: plan.id, title: plan.title, createdAt: plan.createdAt.toISOString() })),
+          plans: item.plans.map((plan) => ({ id: plan.id, title: plan.title, mimeType: plan.mimeType, createdAt: plan.createdAt.toISOString() })),
         };
       }),
       payments: recentPayments.map((item) => ({

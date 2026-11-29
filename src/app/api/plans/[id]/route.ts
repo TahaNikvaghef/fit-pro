@@ -4,6 +4,7 @@ import path from "node:path";
 import { currentUser, isOwnerAdmin } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { mayReadPlan } from "@/lib/policies";
+import { getProgramFileExtension } from "@/lib/program-file";
 
 export const runtime = "nodejs";
 
@@ -23,14 +24,16 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
   }
 
   try {
+    const extension = getProgramFileExtension(plan.mimeType);
+    if (!extension) return NextResponse.json({ error: "فرمت فایل پشتیبانی نمی‌شود." }, { status: 415 });
     const bytes = await readFile(path.join(process.cwd(), ".data", "plans", path.basename(plan.storageKey)));
     const viewInBrowser = new URL(req.url).searchParams.get("view") === "1";
     const disposition = viewInBrowser ? "inline" : "attachment";
-    const filename = `${encodeURIComponent(plan.title)}.pdf`;
+    const filename = `${encodeURIComponent(plan.title.replace(/\.(pdf|jpe?g|png|webp)$/i, ""))}.${extension}`;
     return new Response(bytes, {
       headers: {
-        "Content-Type": "application/pdf",
-        "Content-Disposition": `${disposition}; filename="fitpro-plan.pdf"; filename*=UTF-8''${filename}`,
+        "Content-Type": plan.mimeType,
+        "Content-Disposition": `${disposition}; filename="fitpro-plan.${extension}"; filename*=UTF-8''${filename}`,
         "Cache-Control": "private, no-store",
         "X-Content-Type-Options": "nosniff",
       },

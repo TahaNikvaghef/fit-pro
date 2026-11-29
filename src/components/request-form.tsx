@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { formatExperienceDuration, parseExperienceDuration, type ExperienceDuration } from "@/lib/experience-duration";
 
 type Intake = Record<string, string | boolean>;
 const blank: Intake = {
@@ -16,17 +17,22 @@ const labels: Record<string, string> = {
 };
 const choices: Record<string, string[]> = {
   activityLevel: ["کم", "متوسط", "زیاد"],
-  experience: ["تازه‌کار", "کمتر از یک سال", "یک تا سه سال", "بیش از سه سال"],
   trainingDays: ["1 تا 2 روز", "3 روز", "4 روز", "5 روز یا بیشتر"],
   equipment: ["باشگاه کامل", "دمبل و کش در منزل", "وزن بدن", "امکانات دیگر"],
 };
 
 export default function RequestForm({ requestId, packageId, title, initial, demoPayment = false }: { requestId: string; packageId: string; title: string; initial: Record<string, unknown>; demoPayment?: boolean }) {
   const router = useRouter();
-  const [values, setValues] = useState<Intake>({ ...blank, ...(initial as Intake) });
+  const [experienceDuration, setExperienceDuration] = useState<ExperienceDuration>(() => parseExperienceDuration(String(initial.experience ?? "")));
+  const [values, setValues] = useState<Intake>(() => ({ ...blank, ...(initial as Intake), experience: formatExperienceDuration(parseExperienceDuration(String(initial.experience ?? ""))) }));
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   function set(key: string, value: string | boolean) { setValues(current => ({ ...current, [key]: value })); }
+  function setExperiencePart(key: keyof ExperienceDuration, value: string) {
+    const next = { ...experienceDuration, [key]: value };
+    setExperienceDuration(next);
+    set("experience", formatExperienceDuration(next));
+  }
 
   function input(key: string, placeholder: string, type = "text") {
     let min: number | undefined;
@@ -42,6 +48,11 @@ export default function RequestForm({ requestId, packageId, title, initial, demo
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (!values.experience) {
+      setMessage("سابقه تمرین را با واردکردن سال، ماه یا روز مشخص کنید. اگر تازه شروع می‌کنید، 0 را در یکی از فیلدها وارد کنید.");
+      document.getElementById("experience-years")?.focus();
+      return;
+    }
     setBusy(true);
     setMessage("");
     try {
@@ -67,6 +78,15 @@ export default function RequestForm({ requestId, packageId, title, initial, demo
     {message && <div className="alert" role="status">{message}</div>}
     <div className="grid3">{input("age", "مثلاً 30", "number")}{input("height", "مثلاً 170", "number")}{input("weight", "مثلاً 70", "number")}</div>
     {input("goal", "مثلاً افزایش توان و ایجاد نظم در تمرین")}
+    <fieldset className="experience-fieldset">
+      <legend>{labels.experience} <small>(الزامی)</small></legend>
+      <p id="experience-help" className="muted">مدت را دقیق وارد کنید؛ اگر تازه‌کار هستید، برای یکی از بخش‌ها 0 بگذارید.</p>
+      <div className="experience-duration-grid">
+        <label htmlFor="experience-years">سال<input id="experience-years" type="number" min="0" max="80" step="1" inputMode="numeric" aria-describedby="experience-help" value={experienceDuration.years} onChange={event => setExperiencePart("years", event.target.value)} placeholder="0" /></label>
+        <label htmlFor="experience-months">ماه<input id="experience-months" type="number" min="0" max="11" step="1" inputMode="numeric" aria-describedby="experience-help" value={experienceDuration.months} onChange={event => setExperiencePart("months", event.target.value)} placeholder="0" /></label>
+        <label htmlFor="experience-days">روز<input id="experience-days" type="number" min="0" max="30" step="1" inputMode="numeric" aria-describedby="experience-help" value={experienceDuration.days} onChange={event => setExperiencePart("days", event.target.value)} placeholder="0" /></label>
+      </div>
+    </fieldset>
     {Object.keys(choices).map(key => <div className="field" key={key}>
       <label htmlFor={key}>{labels[key]}</label>
       <select id={key} required value={String(values[key] ?? "")} onChange={event => set(key, event.target.value)}>

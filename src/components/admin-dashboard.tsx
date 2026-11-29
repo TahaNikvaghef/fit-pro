@@ -9,7 +9,7 @@ type RangeKey = "7d" | "30d" | "12m" | "all";
 type View = "overview" | "control";
 type DashboardData = {
   metrics: { visitors: number; requests: number; transactions: number; revenueToman: number };
-  requests: { id: string; name: string; phone: string; package: string; status: string; paymentStatus: string; createdAt: string; intake: Record<string, unknown>; plans: { id: string; title: string; createdAt: string }[] }[];
+  requests: { id: string; name: string; phone: string; package: string; status: string; paymentStatus: string; createdAt: string; intake: Record<string, unknown>; plans: { id: string; title: string; mimeType: string; createdAt: string }[] }[];
   payments: { id: string; orderRef: string; name: string; phone: string; package: string; amountToman: number; status: string; createdAt: string }[];
   packages: { id: string; slug: string; title: string; description: string; durationDays: number; priceToman: number; requestType: "NUTRITION" | "TRAINING" | "COMBINED"; active: boolean }[];
 };
@@ -29,6 +29,7 @@ export default function AdminDashboard({ initialView }: { initialView: View }) {
   const [form, setForm] = useState({ title: "", slug: "", description: "", durationDays: "30", priceToman: "500000", requestType: "TRAINING" });
   const [notice, setNotice] = useState("");
   const [uploadingPlanFor, setUploadingPlanFor] = useState<string | null>(null);
+  const [selectedPlanFiles, setSelectedPlanFiles] = useState<Record<string, string>>({});
 
   const load = useCallback(async () => {
     setLoading(true); setError("");
@@ -68,15 +69,20 @@ export default function AdminDashboard({ initialView }: { initialView: View }) {
   async function uploadPlan(event: FormEvent<HTMLFormElement>, requestId: string) {
     event.preventDefault();
     setNotice("");
-    setUploadingPlanFor(requestId);
     const form = event.currentTarget;
     const formData = new FormData(form);
     formData.set("requestId", requestId);
+    if (!formData.getAll("file").some((file) => file instanceof File && file.size > 0)) {
+      setNotice("لطفاً عکس یا فایل PDF برنامه را انتخاب کنید.");
+      return;
+    }
+    setUploadingPlanFor(requestId);
     try {
       const response = await fetch("/api/admin/plans", { method: "POST", body: formData });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "بارگذاری برنامه انجام نشد.");
       form.reset();
+      setSelectedPlanFiles((current) => { const next = { ...current }; delete next[requestId]; return next; });
       setNotice("برنامه بارگذاری شد و در پنل مشتری قرار گرفت.");
       await load();
     } catch (cause) {
@@ -109,9 +115,40 @@ export default function AdminDashboard({ initialView }: { initialView: View }) {
             <Metric icon=" تومان" label="درآمد تأییدشده" value={money(data.metrics.revenueToman)} tone="dark" loading={loading} detail="فقط پرداخت‌های واقعی" />
           </div>
           <div className="admin-section-heading"><div><span>فعالیت اخیر</span><h2>درخواست‌های مشتریان</h2></div><Link href="/admin/control">مدیریت بسته‌ها ←</Link></div>
-          <div className="admin-table-wrap"><table><thead><tr><th>مشتری</th><th>بسته</th><th>وضعیت</th><th>پرداخت</th><th>زمان ثبت</th></tr></thead><tbody>{loading ? <tr><td colSpan={5}>در حال دریافت اطلاعات…</td></tr> : filteredRequests.length ? filteredRequests.map((item) => <tr key={item.id}><td><b>{item.name}</b><small>{item.phone}</small></td><td>{item.package}</td><td><Status value={item.status} /></td><td><Status value={item.paymentStatus} /></td><td>{date(item.createdAt)}<details className="admin-request-details"><summary>اطلاعات مشتری و ارسال برنامه</summary>{Object.values(item.intake).some((value) => value !== undefined && value !== null && String(value).length > 0) && <dl>{Object.entries(item.intake).filter(([, value]) => value !== undefined && value !== null && String(value).length > 0 && value !== true).map(([key, value]) => <div key={key}><dt>{({ age: "سن", height: "قد", weight: "وزن", goal: "هدف", experience: "سابقه تمرین", activityLevel: "سطح فعالیت", trainingDays: "روزهای تمرین", equipment: "امکانات تمرین", dietaryPreferences: "ترجیحات غذایی", allergies: "حساسیت غذایی", injuries: "آسیب‌دیدگی", healthConditions: "محدودیت سلامتی", notes: "توضیحات" } as Record<string, string>)[key] || key}</dt><dd>{String(value)}</dd></div>)}</dl>}{item.plans.length > 0 && <div className="admin-plan-list"><b>فایل‌های بارگذاری‌شده</b>{item.plans.map((plan) => <a href={`/api/plans/${plan.id}`} key={plan.id}>{plan.title}</a>)}</div>}{item.paymentStatus === "PAID" || item.paymentStatus === "DEMO_PAID" ? <form className="admin-plan-upload" onSubmit={(event) => void uploadPlan(event, item.id)}><label>عنوان برنامه<input name="title" required minLength={2} maxLength={120} placeholder="مثلاً برنامه تمرینی آذر" /></label><label>فایل برنامه (PDF، حداکثر 10 مگابایت)<input name="file" type="file" accept="application/pdf,.pdf" required /></label><button className="admin-primary" disabled={uploadingPlanFor === item.id}>{uploadingPlanFor === item.id ? "در حال بارگذاری…" : "بارگذاری و ارسال به مشتری"}</button></form> : <p className="admin-upload-hint">بعد از تأیید پرداخت، امکان بارگذاری برنامه فعال می‌شود.</p>}</details></td></tr>) : <tr><td colSpan={5}>در این بازه درخواستی ثبت نشده است.</td></tr>}</tbody></table></div>
+          <div className="admin-request-list">
+            {loading ? <div className="admin-empty">در حال دریافت اطلاعات…</div> : filteredRequests.length ? filteredRequests.map((item) => (
+              <article className="admin-request-card" key={item.id}>
+                <div className="admin-request-summary">
+                  <div className="admin-request-customer"><b>{item.name}</b><small>{item.phone}</small></div>
+                  <div data-label="بسته">{item.package}</div>
+                  <div data-label="وضعیت"><Status value={item.status} /></div>
+                  <div data-label="پرداخت"><Status value={item.paymentStatus} /></div>
+                  <div data-label="زمان ثبت">{date(item.createdAt)}</div>
+                </div>
+                <details className="admin-request-details">
+                  <summary>اطلاعات مشتری و ارسال برنامه</summary>
+                  {Object.values(item.intake).some((value) => value !== undefined && value !== null && String(value).length > 0) && <dl>{Object.entries(item.intake).filter(([, value]) => value !== undefined && value !== null && String(value).length > 0 && value !== true).map(([key, value]) => <div key={key}><dt>{({ age: "سن", height: "قد", weight: "وزن", goal: "هدف", experience: "سابقه تمرین", activityLevel: "سطح فعالیت", trainingDays: "روزهای تمرین", equipment: "امکانات تمرین", dietaryPreferences: "ترجیحات غذایی", allergies: "حساسیت غذایی", injuries: "آسیب‌دیدگی", healthConditions: "محدودیت سلامتی", notes: "توضیحات" } as Record<string, string>)[key] || key}</dt><dd>{String(value)}</dd></div>)}</dl>}
+                  {item.plans.length > 0 && <div className="admin-plan-list"><b>فایل‌های بارگذاری‌شده</b>{item.plans.map((plan) => <a href={`/api/plans/${plan.id}`} key={plan.id}>{plan.title}</a>)}</div>}
+                  {item.paymentStatus === "PAID" || item.paymentStatus === "DEMO_PAID" ? <form className="admin-plan-upload" onSubmit={(event) => void uploadPlan(event, item.id)}>
+                    <label>عنوان برنامه<input name="title" required minLength={2} maxLength={120} placeholder="مثلاً برنامه تمرینی آذر" /></label>
+                    <div className="admin-file-field">
+                      <span id={`admin-plan-label-${item.id}`} className="admin-file-field-label">فایل‌های برنامه (PDF یا عکس JPG، PNG، WebP؛ حداکثر 10 مگابایت برای هر فایل)</span>
+                      <input className="admin-file-input" id={`admin-plan-files-${item.id}`} aria-labelledby={`admin-plan-label-${item.id}`} name="file" type="file" accept="application/pdf,.pdf,image/jpeg,.jpg,.jpeg,image/png,.png,image/webp,.webp" multiple onChange={(event) => {
+                        const names = Array.from(event.currentTarget.files ?? []).map((file) => file.name);
+                        const shownNames = names.length > 3 ? `${names.slice(0, 3).join("، ")} و ${names.length - 3} فایل دیگر` : names.join("، ");
+                        setSelectedPlanFiles((current) => ({ ...current, [item.id]: shownNames }));
+                      }} />
+                      <label className="admin-file-picker" htmlFor={`admin-plan-files-${item.id}`}><b>انتخاب عکس یا PDF</b><span>{selectedPlanFiles[item.id] || "هنوز فایلی انتخاب نشده"}</span></label>
+                      <small>برای برنامه‌های چندصفحه‌ای چند عکس را با هم انتخاب کنید؛ حداکثر 10 فایل و 30 مگابایت در هر بار ارسال.</small>
+                    </div>
+                    <button className="admin-primary" disabled={uploadingPlanFor === item.id}>{uploadingPlanFor === item.id ? "در حال بارگذاری…" : "بارگذاری و ارسال به مشتری"}</button>
+                  </form> : <p className="admin-upload-hint">بعد از تأیید پرداخت، امکان بارگذاری برنامه فعال می‌شود.</p>}
+                </details>
+              </article>
+            )) : <div className="admin-empty">در این بازه درخواستی ثبت نشده است.</div>}
+          </div>
           <div className="admin-section-heading"><div><span>وضعیت مالی</span><h2>تراکنش‌های اخیر</h2></div><span className="admin-muted">پرداخت آزمایشی در درآمد لحاظ نمی‌شود</span></div>
-          <div className="admin-table-wrap"><table><thead><tr><th>شماره سفارش</th><th>مشتری</th><th>بسته</th><th>مبلغ</th><th>وضعیت</th><th>زمان</th></tr></thead><tbody>{loading ? <tr><td colSpan={6}>در حال دریافت اطلاعات…</td></tr> : filteredPayments.length ? filteredPayments.map((item) => <tr key={item.id}><td dir="ltr">{item.orderRef}</td><td><b>{item.name}</b><small>{item.phone}</small></td><td>{item.package}</td><td>{money(item.amountToman)}</td><td><Status value={item.status} /></td><td>{date(item.createdAt)}</td></tr>) : <tr><td colSpan={6}>تراکنشی در این بازه وجود ندارد.</td></tr>}</tbody></table></div>
+          <div className="admin-table-wrap admin-payment-wrap"><table className="admin-payments-table"><thead><tr><th>شماره سفارش</th><th>مشتری</th><th>بسته</th><th>مبلغ</th><th>وضعیت</th><th>زمان</th></tr></thead><tbody>{loading ? <tr><td colSpan={6}>در حال دریافت اطلاعات…</td></tr> : filteredPayments.length ? filteredPayments.map((item) => <tr key={item.id}><td dir="ltr">{item.orderRef}</td><td><b>{item.name}</b><small>{item.phone}</small></td><td>{item.package}</td><td>{money(item.amountToman)}</td><td><Status value={item.status} /></td><td>{date(item.createdAt)}</td></tr>) : <tr><td colSpan={6}>تراکنشی در این بازه وجود ندارد.</td></tr>}</tbody></table></div>
         </> : <>
           <div className="admin-welcome"><div><b>کنترل محتوای فروشگاه</b><p>بسته‌های قابل خرید و وضعیت نمایش آن‌ها را مدیریت کنید.</p></div><label className="admin-select-label">فیلتر بسته‌ها<select value={packageFilter} onChange={(event) => setPackageFilter(event.target.value)}><option value="all">همهٔ بسته‌ها</option><option value="active">فقط فعال</option><option value="inactive">فقط غیرفعال</option></select></label></div>
           {error && <div className="admin-alert">{error}</div>}{notice && <div className="admin-notice">{notice}</div>}

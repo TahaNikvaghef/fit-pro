@@ -75,7 +75,7 @@ app.get("/user-dashboard", requireSignedInUser, async (_req, res, next) => {
       include: {
         package: { select: { title: true, description: true, durationDays: true, requestType: true } },
         payments: { orderBy: { createdAt: "desc" }, select: { id: true, orderRef: true, amountRials: true, status: true, createdAt: true, paidAt: true } },
-        plans: { orderBy: { createdAt: "desc" }, select: { id: true, title: true, createdAt: true } },
+        plans: { orderBy: { createdAt: "desc" }, select: { id: true, title: true, mimeType: true, createdAt: true } },
       },
     });
     const programs = requests.map((request) => {
@@ -91,7 +91,7 @@ app.get("/user-dashboard", requireSignedInUser, async (_req, res, next) => {
         paymentStatus: request.payments[0]?.status ?? "PENDING",
         createdAt: request.createdAt,
         intake: { age: intake.age, height: intake.height, weight: intake.weight, goal: intake.goal, experience: intake.experience, injuries: intake.injuries },
-        plans: request.plans.map((plan) => ({ id: plan.id, title: plan.title, createdAt: plan.createdAt })),
+        plans: request.plans.map((plan) => ({ id: plan.id, title: plan.title, mimeType: plan.mimeType, createdAt: plan.createdAt })),
         payments: request.payments.map((payment) => ({ id: payment.id, orderRef: payment.orderRef, amountToman: Number(payment.amountRials) / 10, status: payment.status, createdAt: payment.createdAt, paidAt: payment.paidAt })),
       };
     });

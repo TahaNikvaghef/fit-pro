@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { db } from "@/lib/db";
-import { formatTomans } from "@/lib/money";
+import PackagePrice from "@/components/package-price";
 
 export const dynamic = "force-dynamic";
 
 export default async function Pricing() {
-  const packages = await db.coachingPackage.findMany({ where: { active: true }, orderBy: { sortOrder: "asc" } });
+  const packages = await db.coachingPackage.findMany({ where: { active: true, slug: { not: "fit-pro-local-demo" } }, orderBy: { sortOrder: "asc" } });
   return <main className="container page">
     <span className="eyebrow">شفاف و متناسب با نیاز شما</span>
     <h1>برنامه‌های همراهی</h1>
@@ -16,8 +16,7 @@ export default async function Pricing() {
         <p className="muted">{item.description}</p>
         <p>مدت همراهی: {item.durationDays.toLocaleString("en-US")} روز</p>
         <ul>{(Array.isArray(item.deliverables) ? item.deliverables : []).map((deliverable, index) => <li key={index}>{String(deliverable)}</li>)}</ul>
-        {item.slug === "combined" && <p><span className="tag">15% تخفیف · قیمت قبلی 1,000,000 تومان</span></p>}
-        <div className="price">{formatTomans(item.priceRials)} <small>تومان</small></div>
+        <PackagePrice priceRials={item.priceRials} slug={item.slug} />
         <Link className="btn" href={`/login?next=${encodeURIComponent(`/dashboard/requests/new?package=${item.id}`)}`}>انتخاب و پرداخت</Link>
       </article>)}
     </div>
