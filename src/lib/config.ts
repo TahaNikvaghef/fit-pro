@@ -1,5 +1,5 @@
 export const siteConfig = {
-  brand: "Fit Pro",
+  brand: "Hamrah-Tan",
   coachName: "Mohammad Mahdi Saber Nik Vaghel",
   telegramUsername: process.env.NEXT_PUBLIC_TELEGRAM_USERNAME?.trim().replace(/^@/, "") || "TahaDeweloperr",
   telegramUrl: `https://t.me/${process.env.NEXT_PUBLIC_TELEGRAM_USERNAME?.trim().replace(/^@/, "") || "TahaDeweloperr"}`,

@@ -24,7 +24,7 @@ export async function POST(request: Request) {
   if (!user || user.role !== "CLIENT") return NextResponse.json({ error: "برای ارسال درخواست پشتیبانی وارد حساب مشتری شوید." }, { status: 401 });
   const parsed = schema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: "متن پیام را بررسی کنید." }, { status: 400 });
-  const name = user.name || "مشتری Fit Pro";
+  const name = user.name || "مشتری Hamrah-Tan";
   try {
     const since = new Date(Date.now() - 10 * 60_000);
     const recent = await db.supportRequest.count({ where: { userId: user.id, source: "WEBSITE", createdAt: { gte: since } } });

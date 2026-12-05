@@ -22,7 +22,7 @@ export default function HomepageMessageForm() {
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "ارسال پیام انجام نشد. دوباره تلاش کنید.");
       form.reset();
-      setStatus({ kind: "success", text: "پیامتان با موفقیت ارسال شد. ممنون که با Fit Pro در ارتباط هستید." });
+      setStatus({ kind: "success", text: "پیامتان با موفقیت ارسال شد. ممنون که با Hamrah-Tan در ارتباط هستید." });
     } catch (error) {
       setStatus({ kind: "error", text: error instanceof Error ? error.message : "ارسال پیام انجام نشد. دوباره تلاش کنید." });
     } finally {

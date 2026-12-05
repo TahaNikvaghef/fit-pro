@@ -27,7 +27,7 @@ export async function POST(request: Request) {
   await db.supportRequest.update({ where: { id: requestRow.id }, data: { status: "IN_PROGRESS" } });
   let telegramNotified = false;
   try {
-    telegramNotified = await sendWebsiteFollowupToTelegram({ requestNumber: requestRow.requestNumber, name: user.name || "مشتری Fit Pro", message: savedReply.text });
+    telegramNotified = await sendWebsiteFollowupToTelegram({ requestNumber: requestRow.requestNumber, name: user.name || "مشتری Hamrah-Tan", message: savedReply.text });
   } catch (error) {
     console.error("Website support follow-up notification failed", error instanceof Error ? error.message : "unknown error");
   }

@@ -34,7 +34,7 @@ export default function CalorieCalculator() {
       <div className={styles.glow} aria-hidden="true" />
       <section className={styles.shell} aria-labelledby="calorie-title">
         <header className={styles.intro}>
-          <span className={styles.brand}><span>FP</span> Fit <b>Pro</b></span>
+          <span className={styles.brand}><span>HT</span> Hamrah-Tan</span>
           <span className={styles.kicker}>CALORIE ESTIMATOR</span>
           <h1 id="calorie-title">محاسبه کالری روزانه</h1>
           <p>با وارد کردن مشخصات بدن و میزان فعالیت، برآورد کالری نگهدارنده وزن را ببینید.</p>

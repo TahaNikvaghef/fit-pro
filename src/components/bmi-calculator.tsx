@@ -65,9 +65,9 @@ export default function BmiCalculator() {
       <div className={styles.glow} aria-hidden="true" />
       <section className={styles.shell} aria-labelledby="bmi-title">
         <div className={styles.intro}>
-          <div className={styles.wordmark} aria-label="Fit Pro">
-            <span className={styles.wordmarkIcon}>FP</span>
-            <span>Fit <b>Pro</b></span>
+          <div className={styles.wordmark} aria-label="Hamrah-Tan">
+            <span className={styles.wordmarkIcon}>HT</span>
+            <span>Hamrah-Tan</span>
           </div>
           <span className={styles.kicker}><span /> BMI CALCULATOR</span>
           <h1 id="bmi-title">شاخص توده بدنی <em>BMI</em></h1>
@@ -117,6 +117,7 @@ export default function BmiCalculator() {
                 <label htmlFor="bmi-height">قد</label>
                 <div className={styles.numberBox}>
                   <input id="bmi-height" type="number" min={heightMin} max={heightMax} step={metric ? "1" : "0.1"} value={heightValue}
+                    onFocus={() => { if (metric && heightValue === "175") setHeightValue(""); }}
                     onChange={(event) => setHeightValue(event.currentTarget.value)}
                     aria-describedby="height-help height-error" />
                   <span>{metric ? "cm" : "in"}</span>
@@ -133,6 +134,7 @@ export default function BmiCalculator() {
                 <label htmlFor="bmi-weight">وزن</label>
                 <div className={styles.numberBox}>
                   <input id="bmi-weight" type="number" min={weightMin} max={weightMax} step="0.1" value={weightValue}
+                    onFocus={() => { if (metric && weightValue === "72") setWeightValue(""); }}
                     onChange={(event) => setWeightValue(event.currentTarget.value)}
                     aria-describedby="weight-help weight-error" />
                   <span>{metric ? "kg" : "lb"}</span>

@@ -111,7 +111,7 @@ export default function PlanViewer({ planId }: { planId: string }) {
   return <main className="plan-viewer-page" dir="rtl">
     <div className="plan-viewer-toolbar">
       <Link className="btn light small" href="/dashboard">بازگشت به پنل</Link>
-      <div className="plan-viewer-title"><span>Fit Pro / برنامهٔ اختصاصی</span><h1>{displayName}</h1></div>
+      <div className="plan-viewer-title"><span>Hamrah-Tan / برنامهٔ اختصاصی</span><h1>{displayName}</h1></div>
       <button className="btn small" type="button" onClick={downloadPlan} disabled={!previewUrl}>{isImage ? "دانلود تصویر" : "دانلود PDF"}</button>
     </div>
     {downloadError && <div className="plan-viewer-download-error" role="alert">ذخیرهٔ فایل انجام نشد: {downloadError}</div>}

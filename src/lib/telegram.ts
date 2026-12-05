@@ -12,7 +12,7 @@ export async function sendOrderCreatedToTelegram(input: { amountRials: bigint; o
   const ownerId = process.env.TELEGRAM_OWNER_USER_ID?.trim() || process.env.TELEGRAM_CHAT_ID?.trim();
   if (!token || !chatId || !ownerId || !/^\d+$/.test(chatId) || chatId.startsWith("0") || chatId !== ownerId) return false;
   const text = [
-    "سفارش جدید Fit Pro · در انتظار پرداخت",
+    "سفارش جدید Hamrah-Tan · در انتظار پرداخت",
     `مبلغ: ${formatTomans(input.amountRials)} تومان`,
     `بسته: ${input.packageName}`,
     `شناسه درخواست: ${input.requestId}`,
@@ -55,7 +55,7 @@ export async function sendRequestToTelegram({ requestId, phone, packageName, int
   const details = Object.entries(labels)
     .map(([key, label]) => `${label}: ${String(intake[key] || "ثبت نشده")}`)
     .join("\n");
-  const text = [`درخواست جدید Fit Pro`, `شناسه: ${requestId}`, `شماره همراه: ${phone}`, `بسته: ${packageName}`, "", details].join("\n").slice(0, 4000);
+  const text = [`درخواست جدید Hamrah-Tan`, `شناسه: ${requestId}`, `شماره همراه: ${phone}`, `بسته: ${packageName}`, "", details].join("\n").slice(0, 4000);
 
   const response = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
     method: "POST",
@@ -107,7 +107,7 @@ export async function sendPaymentConfirmedToTelegram(input: {
     .filter(([key]) => input.intake[key] !== undefined && input.intake[key] !== "")
     .map(([key, label]) => `${label}: ${String(input.intake[key]).slice(0, 500)}`);
   const rawText = [
-    "✅ پرداخت وب‌سایت تأیید شد · Fit Pro",
+    "✅ پرداخت وب‌سایت تأیید شد · Hamrah-Tan",
     `مبلغ: ${formatTomans(input.amountRials)} تومان`,
     `بسته/سفارش: ${input.packageName}`,
     `شناسه درخواست: ${input.requestId}`,

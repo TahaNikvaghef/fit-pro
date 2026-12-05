@@ -8,7 +8,7 @@ export default function Login() {
     <section className="login-content">
       <header className="login-heading">
         <span className="eyebrow">خوش آمدید</span>
-        <h1>ورود به Fit Pro</h1>
+        <h1>ورود به Hamrah-Tan</h1>
         <p className="muted">با شماره همراه وارد شوید و مسیرتان را ادامه دهید.</p>
       </header>
       <Suspense fallback={<div className="login-loading" role="status">در حال آماده‌سازی فرم ورود…</div>}>

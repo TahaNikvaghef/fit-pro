@@ -14,24 +14,24 @@
   max-width: 100%;
   margin: 0;
   padding: 10px 17px;
-  border: 1px solid #e0a91f72;
+  border: 1px solid #BFC9D172;
   border-radius: 14px;
-  background: linear-gradient(135deg, #ffffff0c, #e0a91f0a);
-  color: #fff5dc;
+  background: linear-gradient(135deg, #ffffff0c, #BFC9D10a);
+  color: #EBEDE3;
   font-family: Inter, "Vazirmatn Variable", Vazirmatn, sans-serif;
   font-size: 13px;
   font-weight: 600;
   letter-spacing: .01em;
-  box-shadow: 0 0 18px #e0a91f14, inset 0 1px #ffffff12;
+  box-shadow: 0 0 18px #BFC9D114, inset 0 1px #ffffff12;
   animation: credit-glow 3.8s ease-in-out infinite;
   transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
 }
 
 .credit:hover {
   transform: translateY(-2px);
-  border-color: #e0a91f;
+  border-color: #BFC9D1;
   color: #fff;
-  box-shadow: 0 8px 26px #18020735, 0 0 24px #e0a91f24, inset 0 1px #ffffff20;
+  box-shadow: 0 8px 26px #18020735, 0 0 24px #BFC9D124, inset 0 1px #ffffff20;
 }
 
 .heart {
@@ -46,7 +46,7 @@
   color: #f0c54d;
   font-weight: 800;
   letter-spacing: .025em;
-  text-shadow: 0 0 12px #e0a91f28;
+  text-shadow: 0 0 12px #BFC9D128;
 }
 
 @keyframes heartbeat {
@@ -57,8 +57,8 @@
 }
 
 @keyframes credit-glow {
-  0%, 100% { box-shadow: 0 0 16px #e0a91f10, inset 0 1px #ffffff12; }
-  50% { box-shadow: 0 0 25px #e0a91f24, inset 0 1px #ffffff1a; }
+  0%, 100% { box-shadow: 0 0 16px #BFC9D110, inset 0 1px #ffffff12; }
+  50% { box-shadow: 0 0 25px #BFC9D124, inset 0 1px #ffffff1a; }
 }
 
 @media (max-width: 520px) {

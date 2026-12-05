@@ -1,0 +1,80 @@
+.certificatesSection {
+  margin-top: 48px;
+}
+
+.sectionHeading {
+  margin-bottom: 22px;
+}
+
+.sectionHeading h2 {
+  margin: 8px 0 4px;
+  color: var(--midnight);
+  font-size: clamp(24px, 3vw, 32px);
+}
+
+.sectionHeading p {
+  margin: 0;
+}
+
+.certificateGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.certificateCard {
+  min-width: 0;
+  padding: 16px;
+}
+
+.imageFrame {
+  display: grid;
+  height: clamp(220px, 25vw, 300px);
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #f8f8f5;
+}
+
+.imageFrame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.certificateCaption {
+  padding: 16px 3px 2px;
+}
+
+.certificateCaption h3 {
+  margin: 5px 0 6px;
+  color: var(--midnight);
+  font-size: 18px;
+}
+
+.certificateCaption p {
+  margin: 0;
+  font-size: 13px;
+}
+
+@media (max-width: 850px) {
+  .certificateGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 580px) {
+  .certificatesSection {
+    margin-top: 36px;
+  }
+
+  .certificateGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .imageFrame {
+    height: min(76vw, 340px);
+  }
+}

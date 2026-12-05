@@ -73,7 +73,7 @@ export default function CheckoutReceipt({ orderId }: { orderId: string }) {
             <h2>محصولات سفارش</h2>
             {receipt.items.map((item, index) => (
               <div className="receipt-item" key={`${item.id}-${index}`}>
-                <span className="receipt-product-mark" aria-hidden="true">FP</span>
+                <span className="receipt-product-mark" aria-hidden="true">HT</span>
                 <div className="receipt-product-info">
                   <strong>{item.title}</strong>
                   <small>تعداد: {item.quantity.toLocaleString("en-US")}</small>

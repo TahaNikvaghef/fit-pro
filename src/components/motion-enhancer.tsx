@@ -3,7 +3,10 @@
 import { useEffect } from "react";
 
 const revealSelector = [
-  "main > .section",
+  "main > section",
+  ".section-head",
+  ".grid3 > .card",
+  ".steps > div",
   ".user-section",
   ".user-account-card",
   ".user-metrics > .user-metric",

@@ -1,0 +1,104 @@
+/* [project]/src/components/site-footer.module.css [app-client] (css) */
+.site-footer-module__STLB6W__creditRow {
+  border-top: 1px solid #ffffff20;
+  justify-content: center;
+  margin-top: 30px;
+  padding-top: 22px;
+  display: flex;
+}
+
+.site-footer-module__STLB6W__credit {
+  color: #ebede3;
+  letter-spacing: .01em;
+  background: linear-gradient(135deg, #ffffff0c, #bfc9d10a);
+  border: 1px solid #bfc9d172;
+  border-radius: 14px;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  max-width: 100%;
+  margin: 0;
+  padding: 10px 17px;
+  font-family: Inter, Vazirmatn Variable, Vazirmatn, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  transition: transform .22s, border-color .22s, box-shadow .22s;
+  animation: 3.8s ease-in-out infinite site-footer-module__STLB6W__credit-glow;
+  display: flex;
+  box-shadow: 0 0 18px #bfc9d114, inset 0 1px #ffffff12;
+}
+
+.site-footer-module__STLB6W__credit:hover {
+  color: #fff;
+  border-color: #bfc9d1;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 26px #18020735, 0 0 24px #bfc9d124, inset 0 1px #ffffff20;
+}
+
+.site-footer-module__STLB6W__heart {
+  color: #ff7c80;
+  transform-origin: center;
+  font-size: 15px;
+  animation: 1.8s ease-in-out infinite site-footer-module__STLB6W__heartbeat;
+  display: inline-block;
+}
+
+.site-footer-module__STLB6W__name {
+  color: #f0c54d;
+  letter-spacing: .025em;
+  text-shadow: 0 0 12px #bfc9d128;
+  font-weight: 800;
+}
+
+@keyframes site-footer-module__STLB6W__heartbeat {
+  0%, 60%, 100% {
+    transform: scale(1);
+  }
+
+  8% {
+    transform: scale(1.18);
+  }
+
+  16% {
+    transform: scale(1);
+  }
+
+  24% {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes site-footer-module__STLB6W__credit-glow {
+  0%, 100% {
+    box-shadow: 0 0 16px #bfc9d110, inset 0 1px #ffffff12;
+  }
+
+  50% {
+    box-shadow: 0 0 25px #bfc9d124, inset 0 1px #ffffff1a;
+  }
+}
+
+@media (max-width: 520px) {
+  .site-footer-module__STLB6W__creditRow {
+    margin-top: 24px;
+    padding-top: 18px;
+  }
+
+  .site-footer-module__STLB6W__credit {
+    padding: 9px 14px;
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-footer-module__STLB6W__credit, .site-footer-module__STLB6W__heart {
+    animation: none;
+  }
+
+  .site-footer-module__STLB6W__credit, .site-footer-module__STLB6W__credit:hover {
+    transition: none;
+    transform: none;
+  }
+}
+
+/*# sourceMappingURL=src_components_site-footer_module_0h6oqrn12uf2n.css.map*/

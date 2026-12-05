@@ -21,7 +21,7 @@ export default function NotFound() {
         </div>
 
         <div className={styles.visual} aria-hidden="true">
-          <div className={styles.visualTop}><span>FIT PRO</span><span>KEEP MOVING</span></div>
+          <div className={styles.visualTop}><span>Hamrah-Tan</span><span>KEEP MOVING</span></div>
           <div className={`${styles.orbit} ${styles.orbitOne}`} />
           <div className={`${styles.orbit} ${styles.orbitTwo}`} />
           <div className={`${styles.disc} ${styles.discLeft}`} />

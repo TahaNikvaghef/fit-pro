@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 4, "column": 0}, "map": {"version":3,"sources":["file:///D:/fit-pro/node_modules/next/src/server/route-modules/app-page/vendored/ssr/react-jsx-dev-runtime.ts"],"sourcesContent":["module.exports = (\n  require('../../module.compiled') as typeof import('../../module.compiled')\n).vendored['react-ssr']!.ReactJsxDevRuntime\n"],"names":["module","exports","require","vendored","ReactJsxDevRuntime"],"mappings":"AAAAA,OAAOC,OAAO,GACZC,QAAQ,4HACRC,QAAQ,CAAC,YAAY,CAAEC,kBAAkB","ignoreList":[0]}},
+    {"offset": {"line": 9, "column": 0}, "map": {"version":3,"sources":["file:///D:/fit-pro/src/app/error.tsx"],"sourcesContent":["\"use client\"; export default function ErrorPage({reset}:{error:Error&{digest?:string};reset:()=>void}){return <main className=\"container page\"><div className=\"card\"><h1>مشکلی پیش آمد</h1><p className=\"muted\">بارگذاری این بخش با خطا روبه‌رو شد. دوباره تلاش کنید.</p><button className=\"btn\" onClick={()=>reset()}>تلاش دوباره</button></div></main>}\n"],"names":["ErrorPage","reset","className","onClick"],"mappings":";;;;;AAAA;;AAA6B,SAASA,UAAU,EAACC,KAAK,EAA+C;IAAE,qBAAO,8OAAC;QAAKC,WAAU;kBAAiB,cAAA,8OAAC;YAAIA,WAAU;;8BAAO,8OAAC;8BAAG;;;;;;8BAAkB,8OAAC;oBAAEA,WAAU;8BAAQ;;;;;;8BAAyD,8OAAC;oBAAOA,WAAU;oBAAMC,SAAS,IAAIF;8BAAS;;;;;;;;;;;;;;;;;AAAiC"}}]
+}

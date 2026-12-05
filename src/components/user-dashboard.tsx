@@ -58,7 +58,7 @@ export default function UserDashboard() {
       <div className="user-side-bottom"><LogoutButton>خروج از حساب ←</LogoutButton></div>
     </aside>
     <section className="user-main" id="overview">
-      <header className="user-topbar"><div><span className="user-eyebrow">FIT PRO / MY ACCOUNT</span><h1>پنل کاربری</h1></div><div className="user-profile-chip"><div className="user-avatar">{(data?.account.name || "ک").trim().charAt(0)}</div><span>{data?.account.name || "حساب کاربری"}<small dir="ltr">{data?.account.phone || ""}</small></span></div></header>
+      <header className="user-topbar"><div><span className="user-eyebrow">Hamrah-Tan / MY ACCOUNT</span><h1>پنل کاربری</h1></div><div className="user-profile-chip"><div className="user-avatar">{(data?.account.name || "ک").trim().charAt(0)}</div><span>{data?.account.name || "حساب کاربری"}<small dir="ltr">{data?.account.phone || ""}</small></span></div></header>
       <div className="user-content">
         <div className="user-welcome"><div><b>{data?.account.name ? `سلام ${data.account.name}، خوش آمدی` : "خوش آمدی"}</b><p>وضعیت برنامه‌ها و پرداخت‌های حساب خودت را از اینجا دنبال کن.</p></div><Link className="btn small" href="/shop">مشاهدهٔ برنامه‌ها</Link></div>
         {error && <div className="user-alert" role="alert">{error} <Link href="/login?next=/dashboard">ورود دوباره</Link></div>}

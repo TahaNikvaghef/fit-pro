@@ -85,6 +85,7 @@ export async function GET(request: Request) {
         priceToman: Number(item.priceRials) / 10,
         requestType: item.requestType,
         active: item.active,
+        salesCount: item.salesCount,
         deliverables: item.deliverables,
       })),
     }, { headers: { "Cache-Control": "private, no-store" } });

@@ -5,6 +5,7 @@ import { isVerifiedPayment } from "@/lib/policies";
 import { decryptHealthData } from "@/lib/health-data";
 import { sendPaymentConfirmedToTelegram } from "@/lib/telegram";
 import { trustedPublicOrigin } from "@/lib/policies";
+import { finalizePaidSale } from "@/lib/finalize-paid-sale";
 
 async function notifyPaymentOnce(paymentId: string) {
   const now = new Date();
@@ -51,16 +52,13 @@ export async function GET(req: Request) {
   const trackId = url.searchParams.get("trackId");
   if (!trackId) return NextResponse.redirect(new URL("/payment/result?status=failed", publicOrigin));
   try {
-    const payment = await db.payment.findUnique({ where: { trackId } });
+    const payment = await db.payment.findUnique({ where: { trackId }, include: { request: { select: { packageId: true } } } });
     if (!payment) return NextResponse.redirect(new URL("/payment/result?status=failed", publicOrigin));
     if (payment.status === "DEMO_PAID") return NextResponse.redirect(new URL(`/dashboard/requests/new?request=${encodeURIComponent(payment.requestId)}`, publicOrigin));
     if (payment.status !== "PAID") {
       const verified = await verifyZibalPayment(trackId);
       if (isVerifiedPayment(Number(verified.result), Number(verified.amount), Number(payment.amountRials))) {
-        await db.$transaction(async tx => {
-          const finalized = await tx.payment.updateMany({ where: { id: payment.id, status: "PENDING" }, data: { status: "PAID", paidAt: new Date(), gatewayResponse: verified } });
-          if (finalized.count) await tx.coachingRequest.updateMany({ where: { id: payment.requestId, status: "NEW" }, data: { status: "PAID" } });
-        });
+        await db.$transaction(tx => finalizePaidSale(tx, payment.id, payment.requestId, payment.request.packageId, verified));
       } else if (verified.result !== 201) {
         await db.payment.updateMany({ where: { id: payment.id, status: "PENDING" }, data: { status: "FAILED", gatewayResponse: verified } });
       }

@@ -3,6 +3,7 @@ import { createHmac } from "node:crypto";
 import { db } from "../lib/db";
 import { decryptHealthData } from "../lib/health-data";
 import bmiRouter from "./routes/bmi";
+import testimonialsRouter from "./routes/testimonials";
 
 const app = express();
 app.disable("x-powered-by");
@@ -66,6 +67,7 @@ function rangeStart(value: unknown) {
 
 app.get("/health", (_req, res) => res.json({ ok: true }));
 app.use("/bmi", bmiRouter);
+app.use("/testimonials", testimonialsRouter);
 app.get("/user-dashboard", requireSignedInUser, async (_req, res, next) => {
   try {
     const account = res.locals.account as { id: string; name: string | null; phone: string; createdAt: Date };
@@ -110,7 +112,7 @@ app.get("/metrics", requireOwner, async (req, res, next) => {
       db.payment.aggregate({ where: { createdAt: { gte: from }, status: "PAID" }, _sum: { amountRials: true } }),
       db.coachingRequest.findMany({ take: 8, where: { createdAt: { gte: from }, status: { not: "DRAFT" } }, orderBy: { createdAt: "desc" }, include: { user: { select: { name: true, phone: true } }, package: { select: { title: true } }, payments: { select: { status: true, amountRials: true }, orderBy: { createdAt: "desc" }, take: 1 } } }),
       db.payment.findMany({ take: 8, where: { createdAt: { gte: from } }, orderBy: { createdAt: "desc" }, include: { request: { include: { user: { select: { name: true, phone: true } }, package: { select: { title: true } } } } } }),
-      db.coachingPackage.findMany({ orderBy: { sortOrder: "asc" }, select: { id: true, slug: true, title: true, description: true, durationDays: true, priceRials: true, requestType: true, active: true, deliverables: true } }),
+      db.coachingPackage.findMany({ orderBy: { sortOrder: "asc" }, select: { id: true, slug: true, title: true, description: true, durationDays: true, priceRials: true, requestType: true, active: true, salesCount: true, deliverables: true } }),
     ]);
     res.json({
       metrics: { visitors, requests, transactions, revenueToman: Number(revenueRials._sum.amountRials ?? BigInt(0)) / 10 },
