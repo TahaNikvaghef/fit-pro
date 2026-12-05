@@ -60,7 +60,7 @@ export default function OrderCheckout({
       <div className="shop-total"><span>مبلغ</span><b>{formatTomans(priceRials)} تومان</b></div>
       <div className="field">
         <label htmlFor="customer-name">نام و نام خانوادگی</label>
-        <input id="customer-name" name="name" autoComplete="name" required minLength={3} maxLength={100} value={name} onChange={event => setName(event.target.value)} />
+        <input id="customer-name" name="name" autoComplete="name" required minLength={3} maxLength={100} value={name} onFocus={() => { if (name === "کاربر آزمایشی") setName(""); }} onChange={event => setName(event.target.value)} />
       </div>
       <p className="muted">شماره تماس حساب شما: <b dir="ltr">{phone}</b></p>
       {message && <div className="alert" role="alert">{message}</div>}
