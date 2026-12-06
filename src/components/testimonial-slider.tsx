@@ -2,7 +2,7 @@ import { testimonials } from "@/lib/testimonials";
 import Image from "next/image";
 import styles from "./testimonial-slider.module.css";
 
-function TestimonialCard({ name, quote, highlight, number, image }: { name: string; quote: string; highlight?: string; number: string; image?: string }) {
+function TestimonialCard({ name, quote, highlight, image }: { name: string; quote: string; highlight?: string; image?: string }) {
   const [before, after = ""] = highlight ? quote.split(highlight) : [quote, ""];
   return (
     <article dir="rtl" className={styles.card}>
@@ -10,7 +10,6 @@ function TestimonialCard({ name, quote, highlight, number, image }: { name: stri
       <div className={styles.profile}>
         {image ? <Image className={styles.avatar} src={image} width={86} height={86} alt={`تصویر ${name}`} /> : <span className={styles.avatar} aria-hidden="true">{name.trim().slice(0, 1)}</span>}
         <span className={styles.identity}><b>{name}</b><small>عضو Hamrah-Tan</small></span>
-        <span className={styles.number} aria-label={`دیدگاه ${number}`}>{number}</span>
       </div>
     </article>
   );
@@ -29,7 +28,7 @@ export default function TestimonialSlider() {
         <div className={styles.track}>
           {[0, 1, 2, 3].map((copy) => (
             <div aria-hidden={copy !== 0} className={styles.group} key={copy}>
-              {testimonials.map((item, index) => <TestimonialCard key={`${copy}-${item.name}`} {...item} image={index === 0 ? "/images/testimonials/salar.jpg" : index === 2 ? "/images/testimonials/mohammad-mahdi.png" : undefined} number={`0${index + 1}`} />)}
+              {testimonials.map((item, index) => <TestimonialCard key={`${copy}-${item.name}`} {...item} image={index === 0 ? "/images/testimonials/salar-20261206.jpg" : index === 2 ? "/images/testimonials/mohammad-mahdi.png" : undefined} />)}
             </div>
           ))}
         </div>

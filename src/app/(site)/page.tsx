@@ -29,14 +29,25 @@ export default async function Home() {
     <div className={styles.benefits} aria-label="ویژگی‌های همراهی"><span>برنامهٔ شخصی</span><i/><span>پیگیری مربی</span><i/><span>گام‌های پایدار</span></div>
     </div>
     <div className={styles.artwork} aria-hidden="true">
-      <div className={styles.artworkDisc}>
-        <span className={`${styles.ring} ${styles.ringOuter}`}/>
-        <span className={`${styles.ring} ${styles.ringInner}`}/>
-        <span className={styles.orbitDot}/>
-        <div className={styles.artworkCore}><b>HT</b><span>HAMRAH-TAN</span></div>
+      <div className={styles.weightStage}>
+        <div className={styles.weightBadge}><span/>قدرت، با برنامه</div>
+        <svg className={styles.dumbbell} viewBox="0 0 480 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bar-metal" x1="152" y1="108" x2="328" y2="132" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#BFC9D1"/><stop offset=".48" stopColor="#E4B028"/><stop offset="1" stopColor="#BFC9D1"/>
+            </linearGradient>
+          </defs>
+          <rect x="132" y="111" width="216" height="18" rx="9" fill="url(#bar-metal)"/>
+          <rect x="119" y="82" width="24" height="76" rx="10" fill="#BFC9D1"/>
+          <rect x="90" y="64" width="36" height="112" rx="14" fill="#172554"/>
+          <rect x="78" y="82" width="18" height="76" rx="8" fill="#E4B028"/>
+          <rect x="337" y="82" width="24" height="76" rx="10" fill="#BFC9D1"/>
+          <rect x="354" y="64" width="36" height="112" rx="14" fill="#172554"/>
+          <rect x="384" y="82" width="18" height="76" rx="8" fill="#E4B028"/>
+          <path d="M101 80V160M365 80V160" stroke="white" strokeOpacity=".16" strokeWidth="2" strokeLinecap="round"/>
+        </svg>
+        <div className={styles.weightCaption}><b>تمرین متناسب با تو</b><span>از اولین حرکت تا عادت ماندگار</span></div>
       </div>
-      <span className={`${styles.artLabel} ${styles.labelTop}`}>حرکت با برنامه</span>
-      <span className={`${styles.artLabel} ${styles.labelBottom}`}>تمرین <i/> تغذیه <i/> تعادل</span>
     </div>
   </div></section>
     <section className="section" style={{background:"#fff"}}><div className="container"><div className="section-head"><div><span className="eyebrow">همراهی حرفه‌ای، بدون نسخه‌های آماده</span><h2>مسیر سالم‌تر، از همین‌جا</h2></div><p className="muted">به جای فشار و راه‌حل‌های کوتاه‌مدت، روی عادت‌های پایدار تمرکز می‌کنیم.</p></div><div className="grid3"><article className="card"><div className="icon">◎</div><h3>برنامه متناسب با شما</h3><p className="muted">هدف‌ها، شرایط بدنی و زمان در دسترس‌تان، نقطه شروع برنامه هستند.</p></article><article className="card"><div className="icon">↗</div><h3>پیگیری و بازبینی</h3><p className="muted">در طول مسیر، تجربه‌تان را مرور می‌کنیم و برنامه را با نیازهای شما هماهنگ نگه می‌داریم.</p></article><article className="card"><div className="icon">♡</div><h3>نگاه متعادل به سلامت</h3><p className="muted">تغذیه و تمرین را در کنار خواب، انرژی و سبک زندگی می‌بینیم.</p></article></div></div></section>

@@ -129,21 +129,6 @@
   font-size: 11px;
 }
 
-.number {
-  display: grid;
-  width: 29px;
-  height: 29px;
-  flex: none;
-  place-items: center;
-  margin-inline-start: auto;
-  border: 1px solid rgba(191, 201, 209, .72);
-  border-radius: 50%;
-  color: #77828a;
-  font-size: 9px;
-  font-weight: 750;
-  letter-spacing: .03em;
-}
-
 @keyframes testimonial-scroll {
   from { transform: translateX(-25%); }
   to { transform: translateX(0); }
