@@ -9,6 +9,7 @@ import {headers} from "next/headers";
 import styles from "./homepage-hero.module.css";
 export const metadata:Metadata={title:`${siteConfig.brand} | برنامه تمرین و تغذیه`,description:"همراهی شخصی برای ساختن عادت‌های پایدار در تمرین و تغذیه.",alternates:{canonical:"/"},openGraph:{title:`${siteConfig.brand} | مربی‌گری تندرستی`,description:"برنامه تمرین و تغذیه متناسب با زندگی شما.",url:"/"}};
 export const dynamic="force-dynamic";
+
 export default async function Home() {
   const nonce = (await headers()).get("x-nonce") ?? undefined;
   const structuredData = JSON.stringify({"@context":"https://schema.org","@type":"HealthAndBeautyBusiness","name":siteConfig.brand,"description":"خدمات مربی‌گری تمرین و تغذیه"}).replace(/</g, "\\u003c");
