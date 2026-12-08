@@ -28,7 +28,7 @@ export default function TestimonialSlider() {
         <div className={styles.track}>
           {[0, 1, 2, 3].map((copy) => (
             <div aria-hidden={copy !== 0} className={styles.group} key={copy}>
-              {testimonials.map((item, index) => <TestimonialCard key={`${copy}-${item.name}`} {...item} image={index === 0 ? "/images/testimonials/salar-20261206.jpg" : index === 2 ? "/images/testimonials/mohammad-mahdi.png" : undefined} />)}
+              {testimonials.map((item, index) => <TestimonialCard key={`${copy}-${item.name}`} {...item} image={index === 0 ? "/images/testimonials/salar-20261206.jpg" : index === 1 ? "/images/testimonials/seyed-amir-hosseini.jpg" : index === 2 ? "/images/testimonials/mohammad-mahdi.png" : undefined} />)}
             </div>
           ))}
         </div>
