@@ -5,6 +5,7 @@ import {AddToCart, type ShopProduct} from "@/components/shop-cart";
 import PackagePrice from "@/components/package-price";
 import {siteConfig} from "@/lib/config";
 import TestimonialSlider from "@/components/testimonial-slider";
+import stepsStyles from "./steps-section.module.css";
 import {headers} from "next/headers";
 import styles from "./homepage-hero.module.css";
 export const metadata:Metadata={title:`${siteConfig.brand} | برنامه تمرین و تغذیه`,description:"همراهی شخصی برای ساختن عادت‌های پایدار در تمرین و تغذیه.",alternates:{canonical:"/"},openGraph:{title:`${siteConfig.brand} | مربی‌گری تندرستی`,description:"برنامه تمرین و تغذیه متناسب با زندگی شما.",url:"/"}};
@@ -52,7 +53,26 @@ export default async function Home() {
     </div>
   </div></section>
     <section className="section" style={{background:"#fff"}}><div className="container"><div className="section-head"><div><span className="eyebrow">همراهی حرفه‌ای، بدون نسخه‌های آماده</span><h2>مسیر سالم‌تر، از همین‌جا</h2></div><p className="muted">به جای فشار و راه‌حل‌های کوتاه‌مدت، روی عادت‌های پایدار تمرکز می‌کنیم.</p></div><div className="grid3"><article className="card"><div className="icon">◎</div><h3>برنامه متناسب با شما</h3><p className="muted">هدف‌ها، شرایط بدنی و زمان در دسترس‌تان، نقطه شروع برنامه هستند.</p></article><article className="card"><div className="icon">↗</div><h3>پیگیری و بازبینی</h3><p className="muted">در طول مسیر، تجربه‌تان را مرور می‌کنیم و برنامه را با نیازهای شما هماهنگ نگه می‌داریم.</p></article><article className="card"><div className="icon">♡</div><h3>نگاه متعادل به سلامت</h3><p className="muted">تغذیه و تمرین را در کنار خواب، انرژی و سبک زندگی می‌بینیم.</p></article></div></div></section>
-    <section className="section"><div className="container"><div className="section-head"><div><span className="eyebrow">سه قدم تا شروع</span><h2>شروع، ساده و روشن است</h2></div></div><div className="steps"><div><span className="stepnum">1</span><h3>هدفتان را انتخاب کنید</h3><p className="muted">از بین همراهی تغذیه، تمرین یا برنامه ترکیبی انتخاب کنید.</p></div><div><span className="stepnum">2</span><h3>شرایطتان را با ما در میان بگذارید</h3><p className="muted">فرم کوتاهی کمک می‌کند برنامه با نیازهای شما آغاز شود.</p></div><div><span className="stepnum">3</span><h3>برنامه‌تان را دریافت کنید</h3><p className="muted">بعد از بررسی و گفت‌وگو، برنامه اختصاصی در پنل شما قرار می‌گیرد.</p></div></div></div></section>
+    <section className={`section ${stepsStyles.section}`}>
+      <div className="container">
+        <div className={`section-head ${stepsStyles.heading}`}>
+          <div><span className="eyebrow">سه قدم تا شروع</span><h2>شروع، ساده و روشن است</h2></div>
+          <span className={stepsStyles.path} aria-hidden="true"><i/><i/><i/></span>
+        </div>
+        <div className={stepsStyles.steps}>
+          {[
+            { number: "1", title: "هدفتان را انتخاب کنید", description: "از بین همراهی تغذیه، تمرین یا برنامه ترکیبی انتخاب کنید." },
+            { number: "2", title: "شرایطتان را با ما در میان بگذارید", description: "فرم کوتاهی کمک می‌کند برنامه با نیازهای شما آغاز شود." },
+            { number: "3", title: "برنامه‌تان را دریافت کنید", description: "بعد از بررسی و گفت‌وگو، برنامه اختصاصی در پنل شما قرار می‌گیرد." },
+          ].map((step) => <article className={stepsStyles.card} key={step.number}>
+            <div className={stepsStyles.cardTop}><span className={stepsStyles.number}>مرحله {step.number}</span></div>
+            <h3>{step.title}</h3>
+            <p className="muted">{step.description}</p>
+            <span className={stepsStyles.corner} aria-hidden="true"/>
+          </article>)}
+        </div>
+      </div>
+    </section>
     <section className="section" id="programs" dir="rtl" style={{scrollMarginTop:"120px"}}><div className="container"><div className="section-head"><div><span className="eyebrow">انتخاب همراهی</span><h2>برنامه‌هایی برای مسیر تو</h2></div><p className="muted">جزئیات هر برنامه را ببین و همراهی متناسب با هدفت را انتخاب کن.</p></div>{products.length ? <section className="shop-grid" aria-label="فهرست برنامه‌ها">{products.map((item, index) => <article className={`shop-card ${item.slug === "combined" ? "shop-card-featured" : ""}`} key={item.id}>
       <div className={`shop-product-image shop-image-${index % 3}`} role="img" aria-label={`تصویر نمایشی ${item.title}`}><span>Hamrah-Tan</span><b>✦</b><i>TRAIN · NOURISH · GROW</i></div><div className="shop-rating"><span aria-label="امتیاز نمونه 4.9 از 5">★★★★★</span><small>4.9 · امتیاز نمونه</small></div><div className="shop-card-top"><span className="shop-product-mark">HT</span></div><span className="eyebrow">همراهی مربی · {item.durationDays.toLocaleString("en-US")} روز</span><h2><Link href={`/shop/${item.slug}`}>{item.title}</Link></h2><p className="muted">{item.description}</p><ul>{item.deliverables.map((detail, i) => <li key={i}>{detail}</li>)}</ul><PackagePrice priceRials={item.priceRials} slug={item.slug} className="shop-card-price"/><div className="shop-card-actions"><AddToCart product={item}/><Link className="text-link" href={`/shop/${item.slug}`}>جزئیات و سفارش</Link></div>
     </article>)}</section> : <div className="shop-empty"><h2>برنامه‌ها در حال آماده‌سازی هستند</h2><p className="muted">کمی بعد دوباره سر بزنید.</p></div>}</div></section>
