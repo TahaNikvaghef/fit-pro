@@ -1,0 +1,33 @@
+name: Linux installation
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  install:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: localtest
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://postgres:localtest@127.0.0.1:5432/postgres
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install, build and migrate
+        run: |
+          export SESSION_SECRET=$(openssl rand -hex 32)
+          export HEALTH_DATA_KEY=$(openssl rand -base64 32)
+          bash scripts/deploy-linux.sh
+          npm run db:seed
+          npm start >.data/logs/runtime.log 2>&1 &
+          trap 'cat .data/logs/runtime.log' EXIT
+          curl --fail --retry 15 --retry-connrefused --retry-all-errors --retry-delay 1 http://127.0.0.1:3000/api/admin-data/health | grep -F '"ok":true'
+          curl --fail --silent --output /dev/null http://127.0.0.1:3000/
