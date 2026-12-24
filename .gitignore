@@ -17,6 +17,7 @@
 
 # next.js
 /.next/
+/.next-theme-cache-refresh/
 /.data/
 /src/generated/prisma/
 /out/
