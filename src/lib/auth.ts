@@ -25,15 +25,32 @@ export async function issueOtp(phone: string) {
   const last = await db.otpCode.findFirst({ where: { phone }, orderBy: { createdAt: "desc" } });
   if (!canSendOtp(recent,last?.createdAt)) throw new Error(recent>=3?"درخواست‌های شما زیاد است. کمی بعد دوباره تلاش کنید.":"برای ارسال دوباره کد، کمی صبر کنید.");
   const code = String(randomInt(100000, 1000000));
+  const apiKey = process.env.SMSIR_API_KEY;
+  const templateId = Number(process.env.SMSIR_OTP_TEMPLATE_ID);
+  const parameterName = process.env.SMSIR_OTP_PARAMETER_NAME || "Code";
+  if (!apiKey || !Number.isSafeInteger(templateId) || templateId <= 0) {
+    throw new Error("سرویس پیامک هنوز پیکربندی نشده است.");
+  }
+  const response = await fetch("https://api.sms.ir/v1/send/verify", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+      "X-API-KEY": apiKey,
+    },
+    body: JSON.stringify({
+      mobile: phone,
+      templateId,
+      parameters: [{ name: parameterName, value: code }],
+    }),
+    cache: "no-store",
+    signal: AbortSignal.timeout(10_000),
+  });
+  const body = await response.json().catch(() => null);
+  if (!response.ok || body?.status !== 1) {
+    throw new Error("ارسال کد با مشکل روبه‌رو شد. دوباره تلاش کنید.");
+  }
   await db.otpCode.create({ data: { phone, hash: hash(`${phone}:${code}`), expiresAt: new Date(Date.now() + 5 * 60_000) } });
-  const apiKey = process.env.KAVENEGAR_API_KEY;
-  const template = process.env.KAVENEGAR_OTP_TEMPLATE;
-  if (!apiKey || !template) throw new Error("سرویس ورود هنوز پیکربندی نشده است.");
-  const url = new URL(`https://api.kavenegar.com/v1/${encodeURIComponent(apiKey)}/verify/lookup.json`);
-  url.search = new URLSearchParams({ receptor: phone, token: code, template, type: "sms" }).toString();
-  const response = await fetch(url, { cache: "no-store" });
-  const body = await response.json();
-  if (!response.ok || body?.return?.status !== 200) throw new Error("ارسال کد با مشکل روبه‌رو شد. دوباره تلاش کنید.");
 }
 
 export async function verifyOtp(phone: string, code: string) {

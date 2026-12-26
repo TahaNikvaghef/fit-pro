@@ -67,8 +67,9 @@ bash scripts/deploy-linux.sh
 | `NEXT_PUBLIC_BRAND_NAME` | نام قابل تنظیم مجموعه |
 | `COACH_NAME`، `COACH_BIO`، `COACH_QUALIFICATIONS` | نام، معرفی و صلاحیت‌های مربی |
 | `NEXT_PUBLIC_CONTACT_PHONE`، `NEXT_PUBLIC_CONTACT_EMAIL`، `NEXT_PUBLIC_INSTAGRAM_URL` | راه‌های تماس قابل نمایش |
-| `KAVENEGAR_API_KEY` | کلید فقط سمت سرور کاوه‌نگار |
-| `KAVENEGAR_OTP_TEMPLATE` | نام قالب Verify Lookup که متغیر `token` را می‌پذیرد |
+| `SMSIR_API_KEY` | کلید API فقط سمت سرور SMS.ir |
+| `SMSIR_OTP_TEMPLATE_ID` | شناسه قالب تأیید ثبت‌شده در پنل SMS.ir |
+| `SMSIR_OTP_PARAMETER_NAME` | نام پارامتر کد در قالب؛ مقدار پیش‌فرض `Code` |
 | `ZIBAL_MERCHANT` | شناسه پذیرنده زیبال؛ `zibal` برای آزمون، شناسه واقعی برای فروش |
 | `SEED_NUTRITION_PRICE_RIALS`، `SEED_TRAINING_PRICE_RIALS`، `SEED_COMBINED_PRICE_RIALS` | قیمت بسته‌های نمونه به ریال |
 
