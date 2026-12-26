@@ -1,3 +1,5 @@
+import { SiteHeader, SiteFooter } from "@/components/site";
+
 export default function StandaloneLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <>{children}</>;
+  return <><SiteHeader />{children}<SiteFooter /></>;
 }

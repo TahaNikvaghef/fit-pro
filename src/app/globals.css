@@ -431,6 +431,32 @@ body::before{position:fixed;z-index:-1;inset:-18%;background:radial-gradient(ell
 @keyframes ambient-drift{0%{transform:translate3d(-1.5%,0,0) scale(1)}50%{transform:translate3d(1%,1.2%,0) scale(1.025)}100%{transform:translate3d(0,-1%,0) scale(1.01)}}
 @media(prefers-reduced-motion:reduce){body::before{animation:none;will-change:auto}}
 
+/* Organic card hover: slow in, quick out, and only a hint of elevation. */
+:root{--ease-organic:cubic-bezier(.16,1,.3,1)}
+[data-organic-hover="ready"]{
+  transform:translate3d(0,0,0) scale(1);
+  box-shadow:0 8px 22px rgba(36,53,58,.07),0 1px 2px rgba(23,37,84,.04);
+  transition:
+    transform .42s var(--ease-organic),
+    box-shadow .42s var(--ease-organic),
+    border-color .32s ease;
+  will-change:transform,box-shadow;
+}
+[data-organic-hover="ready"]:hover{
+  transform:translate3d(0,-3px,0) scale(1.012);
+  border-color:rgba(228,176,40,.46);
+  box-shadow:0 18px 34px rgba(36,53,58,.11),0 5px 10px rgba(23,37,84,.045);
+}
+[data-organic-hover="ready"]:active{
+  transform:translate3d(0,-1px,0) scale(.997);
+  transition-duration:.16s;
+}
+@media(prefers-reduced-motion:reduce){
+  [data-organic-hover="ready"],
+  [data-organic-hover="ready"]:hover,
+  [data-organic-hover="ready"]:active{transform:none;transition:none;will-change:auto}
+}
+
 /* Calm, consistent motion system */
 @keyframes motion-page-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 @keyframes motion-rise-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
@@ -596,3 +622,111 @@ h1,h2,h3,.brand-wordmark,.eyebrow,.btn,.tag,.topbar .nav,.topbar .features-menu>
 .side a:hover,.side a.active{background:var(--gold-wash);color:var(--midnight)}
 th{background:rgba(191,201,209,.18)}
 tbody tr:hover td{background:rgba(191,201,209,.11)}
+
+/* Editorial typography system -------------------------------------------------
+   The hierarchy uses weight, tracking, and intentional line-height changes so
+   headings feel composed while paragraphs keep a relaxed reading rhythm.
+*/
+:root {
+  --type-display-size: clamp(2.75rem, 5.6vw, 4.75rem);
+  --type-display-leading: 1.18;
+  --type-display-weight: 880;
+  --type-display-tracking: -0.045em;
+  --type-heading-leading: 1.3;
+  --type-heading-weight: 780;
+  --type-heading-tracking: -0.025em;
+  --type-body-size: clamp(0.98rem, 1.2vw, 1.08rem);
+  --type-body-leading: 1.95;
+  --type-label-tracking: 0.055em;
+}
+
+body {
+  font-size: 1rem;
+  line-height: var(--type-body-leading);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  margin-block: 0;
+  color: var(--ink);
+  font-family: "Vazirmatn Variable", Vazirmatn, sans-serif;
+  font-variation-settings: "wght" var(--type-heading-weight);
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--type-display-size);
+  font-weight: var(--type-display-weight);
+  letter-spacing: var(--type-display-tracking);
+  line-height: var(--type-display-leading);
+}
+
+h2 {
+  font-size: clamp(1.8rem, 3.2vw, 2.55rem);
+  font-weight: var(--type-heading-weight);
+  letter-spacing: var(--type-heading-tracking);
+  line-height: var(--type-heading-leading);
+}
+
+h3 {
+  font-size: clamp(1.2rem, 1.8vw, 1.45rem);
+  font-weight: 720;
+  letter-spacing: -0.012em;
+  line-height: 1.45;
+}
+
+p {
+  font-size: var(--type-body-size);
+  line-height: var(--type-body-leading);
+}
+
+.eyebrow,
+.type-kicker {
+  font-size: 0.72rem;
+  font-weight: 760;
+  letter-spacing: var(--type-label-tracking);
+  line-height: 1.7;
+  text-transform: uppercase;
+}
+
+.hero h1,
+.copy h1 {
+  font-size: var(--type-display-size);
+  font-weight: var(--type-display-weight);
+  letter-spacing: var(--type-display-tracking);
+  line-height: 1.28;
+}
+
+.hero p,
+.description {
+  font-size: var(--type-body-size);
+  line-height: 2.05;
+}
+
+.section h2,
+.section-head h2,
+.shop-heading h1,
+.shop-detail-copy h1,
+.page h1 {
+  line-height: 1.24;
+}
+
+.muted {
+  line-height: 1.95;
+}
+
+@media (max-width: 680px) {
+  :root {
+    --type-display-size: clamp(2.35rem, 11vw, 3.35rem);
+    --type-display-leading: 1.24;
+    --type-body-leading: 1.9;
+  }
+
+  .hero h1,
+  .copy h1 {
+    line-height: 1.3;
+  }
+}

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import type {Metadata} from "next";
 import {db} from "@/lib/db";
 import {AddToCart, type ShopProduct} from "@/components/shop-cart";
@@ -22,33 +23,27 @@ export default async function Home() {
   return <main><section className={styles.hero} dir="rtl"><div className={styles.heroContainer}>
     <div className={styles.copy}>
     <span className={styles.eyebrow}>همراهی شخصی در تمرین و تغذیه</span>
-    <h1>زندگی سالم‌تر،<br/><span>به شیوهٔ خودت.</span></h1>
-    <p className={styles.description}>برنامه‌ای متناسب با هدف‌ها و روزهای واقعی‌ات؛ با همراهی مربی، از اولین قدم تا ادامهٔ مسیر.</p>
+    <h1 className={styles.copyTitle}>برای رسیدن به هدفت،<br/><span>فقط یه برنامه درست می‌خوای.</span></h1>
+    <p className={styles.description}>برنامه تمرینی و غذایی متناسب با شرایط بدنت، با همراهی مربی از شروع تا پیشرفت.</p>
     <div className={styles.actions}>
       <Link className={`btn ${styles.primaryAction}`} href="#programs">دیدن برنامه‌ها <span aria-hidden="true">←</span></Link>
-      <Link className={styles.secondaryAction} href="/about">آشنایی با مربی</Link>
+      <Link className={styles.secondaryAction} href="/about">
+        <span>آشنایی با مربی</span>
+        <span className={styles.secondaryIcon} aria-hidden="true">←</span>
+      </Link>
     </div>
     <div className={styles.benefits} aria-label="ویژگی‌های همراهی"><span>برنامهٔ شخصی</span><i/><span>پیگیری مربی</span><i/><span>گام‌های پایدار</span></div>
     </div>
     <div className={styles.artwork} aria-hidden="true">
       <div className={styles.weightStage}>
-        <div className={styles.weightBadge}><span/>قدرت، با برنامه</div>
-        <svg className={styles.dumbbell} viewBox="0 0 480 240" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="bar-metal" x1="152" y1="108" x2="328" y2="132" gradientUnits="userSpaceOnUse">
-              <stop stopColor="#BFC9D1"/><stop offset=".48" stopColor="#E4B028"/><stop offset="1" stopColor="#BFC9D1"/>
-            </linearGradient>
-          </defs>
-          <rect x="132" y="111" width="216" height="18" rx="9" fill="url(#bar-metal)"/>
-          <rect x="119" y="82" width="24" height="76" rx="10" fill="#BFC9D1"/>
-          <rect x="90" y="64" width="36" height="112" rx="14" fill="#172554"/>
-          <rect x="78" y="82" width="18" height="76" rx="8" fill="#E4B028"/>
-          <rect x="337" y="82" width="24" height="76" rx="10" fill="#BFC9D1"/>
-          <rect x="354" y="64" width="36" height="112" rx="14" fill="#172554"/>
-          <rect x="384" y="82" width="18" height="76" rx="8" fill="#E4B028"/>
-          <path d="M101 80V160M365 80V160" stroke="white" strokeOpacity=".16" strokeWidth="2" strokeLinecap="round"/>
-        </svg>
-        <div className={styles.weightCaption}><b>تمرین متناسب با تو</b><span>از اولین حرکت تا عادت ماندگار</span></div>
+        <Image
+          className={styles.showcaseImage}
+          src="/images/hero-responsive-showcase.png"
+          alt="نمای موبایلی سایت Hamrah-Tan روی سه تلفن همراه"
+          width={1536}
+          height={1024}
+          priority
+        />
       </div>
     </div>
   </div></section>

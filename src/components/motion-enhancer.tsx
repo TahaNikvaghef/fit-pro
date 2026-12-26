@@ -22,6 +22,21 @@ const revealSelector = [
   ".support-card",
 ].join(",");
 
+const organicHoverSelector = [
+  ".card",
+  ".shop-card",
+  ".shop-summary",
+  ".shop-detail",
+  ".shop-cart-item",
+  ".payment-detail-card",
+  ".support-card",
+  ".support-callout",
+  ".user-metric",
+  ".user-program-card",
+  ".admin-metric",
+  ".admin-package",
+].join(",");
+
 export default function MotionEnhancer() {
   useEffect(() => {
     const header = document.querySelector<HTMLElement>(".site-header");
@@ -64,6 +79,11 @@ export default function MotionEnhancer() {
     }, { threshold: 0.08, rootMargin: "0px 0px -32px 0px" });
 
     const observeWithin = (root: ParentNode) => {
+      const organicRoot = root instanceof Element && root.matches(organicHoverSelector) ? root : null;
+      organicRoot?.setAttribute("data-organic-hover", "ready");
+      root.querySelectorAll<HTMLElement>(organicHoverSelector).forEach((element) => {
+        element.setAttribute("data-organic-hover", "ready");
+      });
       if (root instanceof Element && root.matches(revealSelector)) observe(root);
       root.querySelectorAll(revealSelector).forEach(observe);
     };
